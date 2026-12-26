@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>国内企业 · PCB Atlas</title><style>
+*{box-sizing:border-box}body{margin:0;background:#090e15;color:#eaf1fb;font:15px/1.65 Arial,"PingFang SC","Microsoft Yahei",sans-serif;--m:#59ebc6;--b:#263444}header,main{max-width:1460px;padding:0 4%;margin:auto}header,.flex,section a,summary{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:68px;border-bottom:1px solid var(--b)}strong{font-size:21px}a{color:var(--m);text-decoration:none}a:hover{text-decoration:underline}main{padding-block:34px}small,p,span{color:#a5b6c9}small{font-size:13px}h1{font-size:clamp(25px,3.2vw,38px);margin:3px 0}p{margin:6px 0 18px}.flex{flex-wrap:wrap}input,button,select{font:inherit;background:#101925;color:inherit;border:1px solid var(--b);padding:9px 14px;border-radius:9px}input{width:min(365px,100%)}button,select,summary{cursor:pointer}nav{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 25px}nav button{font-size:14px;padding:6px 11px}button:hover,button.active{background:#10312f;color:var(--m);border-color:#397e74}.grid{display:grid;grid-template-columns:minmax(330px,38%) 1fr;gap:22px;align-items:start}#list{display:grid;gap:7px;max-height:72vh;overflow:auto;padding-right:5px;scrollbar-color:#34465a transparent}#list button{text-align:left;padding:13px 15px}#list small{display:block;margin-top:4px}section,details{padding:22px;background:#101923;border-radius:14px;border:1px solid var(--b);overflow-wrap:anywhere}h2{margin:8px 0 0;font-size:24px}em{font:13px Arial;color:#ffc97d}h3{font-size:14px;margin:19px 0 7px;color:var(--m)}section a,details a{border-top:1px solid var(--b);padding:10px 0;color:#d9e5f6;font-size:14px}section a:after{content:"↗";color:var(--m)}.note{border-left:2px solid var(--m);padding-left:13px}details{margin-top:20px}details a{display:block}.muted{opacity:.69}#back{display:none}@media(max-width:760px){.grid{display:block}#list{max-height:none}section{display:none}.open section,.open #back{display:block}.open #list{display:none}main{padding-top:18px}section,details{padding:16px}#back{margin-bottom:12px}nav{gap:5px}nav button{padding:5px 9px}select{max-width:100%}}
+</style><header><strong>PCB Atlas</strong><a href="./">← 全球图谱与路线对比</a></header><main><small>中国大陆　 /　 2026.12.26　 /　 企业研究</small><h1>桌面 PCB 制板企业</h1><p>26 家企业线索，关联全球图谱 41 条产品及方案记录。8 家专用设备方向中，2 家面向个人创作者，6 家面向教学与研发。原厂待核、通用机及渠道分列。</p>
+<div class="flex"><input id="q" type="search" aria-label="搜索企业" placeholder="搜索公司、城市、产品或团队"><select id="rt" aria-label="工艺筛选"><option value="">全部工艺</option></select><small id="total"></small></div><nav id="tabs"></nav><div class="grid" id="grid"><div id="list"></div><section id="info"></section></div><details><summary>研发储备 · 5 条独立线索 <span>＋</span></summary><p>专利和科研报道仅支持追溯研发团队，不计入企业及产品数。英文主体沿用专利数据库译名。</p><div id="res"></div></details><details><summary>如何理解这份名单 <span>＋</span></summary><p>2010 年以来公开资料，按境内主体合并。检索厂商、展会、高校采购、设备页、跨境平台、创客社区、融资及专利。供应商、品牌方和实际制造商可能不同。预售不能证明发货，目录不能证明有库存，高校采购不能证明消费级适用性。多工艺企业按企业筛选，详情列出全部关联型号。</p><p>未覆盖封闭社群、付费工商全库及未披露项目。未逐一电话回访或核查工商存续。国内专页与全球图谱共用产品编号，工艺未披露的原型只列企业。历史产品淡显并不代表企业已注销。</p></details></main>
+<script>
+const $=id=>document.getElementById(id),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+fetch('china.json').then(x=>x.json()).then(({r,p,o,so})=>{
+let cat='全部',id=0
+const cats=['全部',...new Set(r.map(x=>x[3]))],link=(k,t)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(so[k][1])+'">'+esc(t||so[k][0])+'</a>'
+$('res').innerHTML=o.map(x=>link(x[3],x.slice(0,3).join(' · ')+' ↗')).join('')
+for(let t of new Set(r.flatMap(x=>x[4].split('、'))))$('rt').add(new Option(t,t))
+function draw(){
+const base=r.map((x,i)=>i).filter(i=>r[i].slice(0,9).join(' ').toLowerCase().includes($('q').value.trim().toLowerCase())&&(!$('rt').value||r[i][4].split('、').includes($('rt').value)))
+const matches=(i,c)=>c==='全部'||r[i][3]===c
+$('tabs').innerHTML=cats.map(c=>'<button class="'+(cat===c?'active':'')+'" data-c="'+c+'">'+c+' '+base.filter(i=>matches(i,c)).length+'</button>').join('')
+let idx=base.filter(i=>matches(i,cat));if(!idx.includes(id))id=idx[0]
+$('total').textContent='匹配 '+idx.length+' / '+r.length+' 家'
+$('list').innerHTML=idx.map(i=>'<button data-i="'+i+'" class="'+(i===id?'active ':'')+(i===15?'muted':'')+'"><b>'+esc(r[i][0])+'</b><small>'+esc([r[i][2],r[i][3],r[i][6]].join('　·　'))+'</small></button>').join('')||'<button id="reset">无匹配结果，清空筛选</button>'
+let x=r[id];$('info').hidden=!x;if(!x)return
+let prod=p.filter(y=>y[0]===id)
+$('info').innerHTML='<button id="back">← 企业列表</button><div class="flex"><small>CN'+String(id+1).padStart(2,'0')+'　/　'+x[3]+'　/　'+x[2]+'</small><em>'+esc(x[6])+'</em></div><h2>'+esc(x[0])+'</h2><small>'+esc(x[1])+'</small><h3>'+esc(x[4])+'</h3>'+esc(x[5])+'<p>'+esc(x[7])+'</p><div class="note"><b>建议核验</b><br>'+esc(x[8])+'</div>'+(prod.length?'<h3>全球图谱 · '+prod.length+' 条</h3>'+prod.map(y=>'<a href="./?product='+y[1]+'"><div>'+esc(y[1]+'　'+y[2])+'<br><small>'+esc(y[7]+' · '+y[8])+'</small></div></a>').join(''):'')+'<h3>资料来源</h3>'+x[9].split(' ').map(k=>link(k)).join('')
+}
+function filter(){id=-1;$('grid').className='grid';draw();$('list').scrollTop=0}
+$('q').oninput=filter;$('rt').onchange=filter
+$('tabs').onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;filter()}}
+$('list').onclick=e=>{let b=e.target.closest('button');if(!b)return;if(b.id==='reset'){cat='全部';$('q').value=$('rt').value='';filter();return}id=+b.dataset.i;$('grid').className='grid open';draw();if(innerWidth<=760)$('grid').scrollIntoView()}
+$('info').onclick=e=>{if(e.target.id==='back'){$('grid').className='grid';$('list').querySelector('.active').scrollIntoView({block:'center'})}}
+draw()
+}).catch(()=>$('list').textContent='数据暂时无法载入，请刷新重试。')
+</script></html>

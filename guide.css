@@ -1,0 +1,26 @@
+.lesson{width:100%;background:#09131e;border:1px solid #27394a;border-radius:10px;overflow:hidden}.lesson svg{display:block;width:100%;height:118px}.lesson footer{display:flex;gap:4px;align-items:center;padding:7px;border-top:1px solid #27394a}.lesson button,.listhead .versus,.switch{font-size:14px;border-radius:6px;padding:6px 8px;color:#b6c8d9;margin:0}.lesson button.selected,.switch:hover,.listhead .versus{color:var(--c);background:color-mix(in srgb,var(--c) 11%,transparent)}.lesson button:last-child{margin-left:auto;color:white}.lesson .travel{animation:move 3.6s linear infinite}.lesson .trace{animation:trace 3.6s linear infinite}.lesson .pulse{animation:glow .55s infinite alternate}.paused *{animation-play-state:paused!important}.paused .travel,.paused .trace,.paused .pulse{animation-delay:-1.9s}.lesson figcaption{padding:4px 12px 10px;font-size:14px;line-height:1.55;color:#d5e1ed;min-height:57px}
+@keyframes move{from{transform:translateX(0)}to{transform:translateX(204px)}}@keyframes trace{from{width:0}to{width:204px}}@keyframes glow{to{opacity:.38}}
+.listhead:has(.lesson){max-height:72%;overflow:auto;padding:14px;gap:8px}.listhead .versus{margin-left:auto}.listhead .lesson+button{margin:0}.comparebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px}.comparebar h2{margin:0 auto 0 0;font-size:24px}.tablebox{overflow:auto;border:1px solid var(--line);border-radius:12px;max-height:calc(100dvh - 218px)}table{width:100%;border-spacing:0;table-layout:fixed;background:#101925}th,td{padding:15px 18px;text-align:left;vertical-align:top;border-right:1px solid var(--line);border-bottom:1px solid var(--line);line-height:1.65;font-weight:400;color:#d4deea}th{width:137px;color:#9baec3;background:#101925;position:sticky;left:0;z-index:1;font-size:14px}thead>* >*{position:sticky;top:0;background:#142030;z-index:2;vertical-align:middle}thead th{z-index:3}td select{color:var(--c);font-size:16px;font-weight:bold;max-width:86%;border-color:var(--c)}td .switch{display:block;color:var(--c);padding:3px 0;text-align:left}td small{display:block;margin-top:6px}.guideNote{font-size:14px;color:#99adbf;line-height:1.6;margin:12px 0}.remove{float:right;font-size:22px;color:#adbdcc}.switch:disabled{opacity:.5}td .lesson svg{height:134px}td .lesson figcaption{min-height:64px}tr:hover td{background:#172435}
+@media(max-width:990px){.workspace aside:has(.lesson){height:730px}.listhead:has(.lesson){max-height:none}.lesson{max-width:460px;margin:auto}.listhead .lesson{max-width:none}.lesson svg{height:135px}}
+@media(max-width:680px){header{flex-wrap:wrap;height:auto;padding-top:10px}nav{order:3;width:100%;height:45px;justify-content:space-around}header .info{margin-left:auto}.comparebar h2{width:100%}.tablebox{max-height:69dvh}th{width:80px}th,td{padding:9px}.comparebar{gap:5px}.comparebar button{padding:8px}.lesson button{padding:6px}.listhead:has(.lesson){padding:10px}}
+
+#modes{display:flex;gap:5px;padding:10px 12px;flex-wrap:wrap;border-bottom:1px solid var(--line);flex:none}
+#modes button,.badge{font-size:12px;border-radius:6px;padding:5px 7px;line-height:1.4;white-space:nowrap;color:var(--ink,#cedbea);background:#ffffff08}
+#modes button[aria-pressed=true],#modes button:hover{box-shadow:inset 0 0 0 1px currentColor;background:#ffffff12}
+.live{--ink:#65ebc6}
+.other{--ink:#b4cbef}
+.dimmed{--ink:#adb6c1}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 6px;vertical-align:middle}
+.badge:before{content:'';width:6px;height:6px;background:currentColor;border-radius:50%}
+.item.live,.switch.live{background:linear-gradient(110deg,#33e5ba12,transparent);box-shadow:inset 3px 0 #41c8a5}
+.item.live small,.switch.live{color:var(--ink)}
+.item.dimmed,.switch.dimmed{filter:grayscale(1);color:#a7b0bc;background:#ffffff03}
+.item.dimmed small,.item.dimmed .tag,.item.dimmed .status{color:#a1aab6}
+.item:hover,.switch:hover{background-color:#ffffff09}
+.item .row{flex-wrap:wrap;gap:6px}
+.item .row:first-child{flex-wrap:nowrap}
+.item small .badge{margin-right:7px}
+.audit{padding:14px;border:1px solid var(--line);border-radius:10px;margin:12px 0 18px}
+.audit p{margin:9px 0}
+.switch .badge{margin-left:6px;pointer-events:none}
+@media(max-width:420px){#modes{padding:8px;gap:4px}#modes button{padding:5px 4px}}
