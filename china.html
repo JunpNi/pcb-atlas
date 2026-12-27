@@ -4,6 +4,154 @@
 <div class="flex"><input id="q" type="search" aria-label="搜索企业" placeholder="搜索公司、城市、产品或团队"><select id="rt" aria-label="工艺筛选"><option value="">全部工艺</option></select><small id="total"></small></div><nav id="tabs"></nav><div class="grid" id="grid"><div id="list"></div><section id="info"></section></div><details><summary>研发储备 · 5 条独立线索 <span>＋</span></summary><p>专利和科研报道仅支持追溯研发团队，不计入企业及产品数。英文主体沿用专利数据库译名。</p><div id="res"></div></details><details><summary>如何理解这份名单 <span>＋</span></summary><p>2010 年以来公开资料，按境内主体合并。检索厂商、展会、高校采购、设备页、跨境平台、创客社区、融资及专利。供应商、品牌方和实际制造商可能不同。预售不能证明发货，目录不能证明有库存，高校采购不能证明消费级适用性。多工艺企业按企业筛选，详情列出全部关联型号。</p><p>未覆盖封闭社群、付费工商全库及未披露项目。未逐一电话回访或核查工商存续。国内专页与全球图谱共用产品编号，工艺未披露的原型只列企业。历史产品淡显并不代表企业已注销。</p></details></main>
 <script>
 const $=id=>document.getElementById(id),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+
+// Company-level disclosures, newest first. Source URL may be overridden per event.
+function financing(company){
+  const records = {
+  "启林智创 · EMUSE LAB": [
+    "https://stock.stockstar.com/RB2026112300033709.shtml",
+    [
+      "2026.11",
+      "天使轮",
+      "数千万元人民币",
+      "联想之星、光点资本"
+    ]
+  ],
+  "造物时代 · Makera": [
+    "https://www.brandark.com/kx/4tpAHgZG",
+    [
+      "2026",
+      "A 轮",
+      "数亿元人民币",
+      "华映资本、北京市人工智能产业投资基金联合领投，元禾璞华、中科创星、清科创投、启明创投跟投"
+    ],
+    [
+      "2025.10",
+      "Pre-A 轮",
+      "数千万元人民币",
+      "启明创投独家领投",
+      "https://www.qimingvc.com/cn/node/7420"
+    ]
+  ],
+  "梦之墨 · Dream Ink": [
+    "https://pitchhub.36kr.com/project/1678515077018627",
+    [
+      "2024.12",
+      "C+ 轮",
+      "金额未披露",
+      "江北产业基金、中科先行创投"
+    ],
+    [
+      "2023.09",
+      "C 轮",
+      "金额未披露",
+      "中关村科学城"
+    ],
+    [
+      "2022.01",
+      "B+ 轮",
+      "数千万元人民币",
+      "北京国管、海南省中芯科技、融溢资本、京国创创辉投资"
+    ],
+    [
+      "2021.09",
+      "B 轮",
+      "近亿元人民币",
+      "中芯聚源、融汇资本"
+    ],
+    [
+      "2020.03",
+      "A+ 轮",
+      "数千万元人民币",
+      "中冀投资、麦星投资、屹唐华睿"
+    ]
+  ],
+  "德中技术": [
+    "https://pitchhub.36kr.com/project/1818795108012161",
+    [
+      "2019.07",
+      "定向增发",
+      "1,586 万元人民币",
+      "苏州生茂、在册股东"
+    ],
+    [
+      "2018.04",
+      "定向增发",
+      "1,366.4 万元人民币",
+      "招商证券、中信证券、在册员工、首创证券"
+    ]
+  ],
+  "幂方科技": [
+    "https://pitchhub.36kr.com/project/1678414819456001",
+    [
+      "2021.08",
+      "A+ 轮",
+      "金额未披露",
+      "奇绩创坛"
+    ],
+    [
+      "2018.08",
+      "A 轮",
+      "数千万元人民币",
+      "上海硕赛、上海容恒"
+    ],
+    [
+      "2017.10",
+      "Pre-A 轮",
+      "1,500 万元人民币",
+      "壹诺创投、PreAngel、喔赢资本、观池文化"
+    ],
+    [
+      "2015.11",
+      "天使轮",
+      "445 万元人民币",
+      "PreAngel、十维资本"
+    ]
+  ],
+  "快造 · Snapmaker": [
+    "https://pitchhub.36kr.com/project/1678222077883395",
+    [
+      "2026.07",
+      "C 轮",
+      "10 亿元人民币",
+      "凯辉基金、好未来、美团战投、美团龙珠、高瓴创投、顺为资本"
+    ],
+    [
+      "2025.12",
+      "B 轮",
+      "数亿元人民币",
+      "高瓴创投、美团战投、顺为资本、美团龙珠、南山战新投等"
+    ],
+    [
+      "2024.12",
+      "Pre-B 轮",
+      "金额未披露",
+      "东证资本、Makeblock"
+    ],
+    [
+      "2021.03",
+      "A 轮",
+      "数千万元人民币",
+      "经纬创投、同创伟业"
+    ],
+    [
+      "2019.02",
+      "Pre-A 轮",
+      "2,000 万元人民币",
+      "同创伟业"
+    ]
+  ]
+}
+  const item = records[company]
+  const heading = '<h3 style="font-size:15px;margin:0 0 8px;color:inherit">公司历史融资</h3>'
+  const box = '<div style="margin:18px 0;padding:15px;border:1px solid #708ba450;border-radius:12px;background:#749cbc0a;line-height:1.65;overflow-wrap:anywhere;font-size:13px">'+heading
+  if(!item) return box + (/开源|项目|团队|University|FabLab|Michael|Georgia|NTU|Beri|Diyouware/.test(company) ? '个人、开源或科研项目，暂不适用公司融资口径。' : '暂无可核实的公开融资记录。未收录不代表未融资。') + '</div>'
+  const [source,...events] = item
+  const rows = events.map(([date,kind,amount,who,url=source])=>
+    '<div style="border-left:2px solid #54e5c28a;padding:0 0 0 12px;margin:12px 0"><div style="display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between"><span>'+date+'　'+kind+'</span><strong style="font-size:14px;color:#54e5c2">'+amount+'</strong></div><div style="margin-top:4px">'+who+' <a style="display:inline;padding:0;border:none;background:none;font-size:12px;color:#86beff" target="_blank" rel="noopener noreferrer" href="'+url+'">'+new URL(url).hostname.replace(/^www[.]/,'')+' ↗</a></div></div>'
+  ).join('')
+  return box+'<div style="opacity:.8;font-size:12px">'+company+' · 收录 '+events.length+' 笔 · 截至 2026.12.27</div>'+rows+'<div style="font-size:12px;opacity:.8">按披露时间倒序，仅列可核实的部分记录，不含产品预售及众筹。</div></div>'
+}
 fetch('china.json').then(x=>x.json()).then(({r,p,o,so})=>{
 let cat='全部',id=0
 const cats=['全部',...new Set(r.map(x=>x[3]))],link=(k,t)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(so[k][1])+'">'+esc(t||so[k][0])+'</a>'
@@ -18,7 +166,7 @@ $('total').textContent='匹配 '+idx.length+' / '+r.length+' 家'
 $('list').innerHTML=idx.map(i=>'<button data-i="'+i+'" class="'+(i===id?'active ':'')+(i===15?'muted':'')+'"><b>'+esc(r[i][0])+'</b><small>'+esc([r[i][2],r[i][3],r[i][6]].join('　·　'))+'</small></button>').join('')||'<button id="reset">无匹配结果，清空筛选</button>'
 let x=r[id];$('info').hidden=!x;if(!x)return
 let prod=p.filter(y=>y[0]===id)
-$('info').innerHTML='<button id="back">← 企业列表</button><div class="flex"><small>CN'+String(id+1).padStart(2,'0')+'　/　'+x[3]+'　/　'+x[2]+'</small><em>'+esc(x[6])+'</em></div><h2>'+esc(x[0])+'</h2><small>'+esc(x[1])+'</small><h3>'+esc(x[4])+'</h3>'+esc(x[5])+'<p>'+esc(x[7])+'</p><div class="note"><b>建议核验</b><br>'+esc(x[8])+'</div>'+(prod.length?'<h3>全球图谱 · '+prod.length+' 条</h3>'+prod.map(y=>'<a href="./?product='+y[1]+'"><div>'+esc(y[1]+'　'+y[2])+'<br><small>'+esc(y[7]+' · '+y[8])+'</small></div></a>').join(''):'')+'<h3>资料来源</h3>'+x[9].split(' ').map(k=>link(k)).join('')
+$('info').innerHTML='<button id="back">← 企业列表</button><div class="flex"><small>CN'+String(id+1).padStart(2,'0')+'　/　'+x[3]+'　/　'+x[2]+'</small><em>'+esc(x[6])+'</em></div><h2>'+esc(x[0])+'</h2><small>'+esc(x[1])+'</small><h3>'+esc(x[4])+'</h3>'+esc(x[5])+'<p>'+esc(x[7])+'</p>'+financing(x[0])+'<div class="note"><b>建议核验</b><br>'+esc(x[8])+'</div>'+(prod.length?'<h3>全球图谱 · '+prod.length+' 条</h3>'+prod.map(y=>'<a href="./?product='+y[1]+'"><div>'+esc(y[1]+'　'+y[2])+'<br><small>'+esc(y[7]+' · '+y[8])+'</small></div></a>').join(''):'')+'<h3>资料来源</h3>'+x[9].split(' ').map(k=>link(k)).join('')
 }
 function filter(){id=-1;$('grid').className='grid';draw();$('list').scrollTop=0}
 $('q').oninput=filter;$('rt').onchange=filter
