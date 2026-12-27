@@ -15,7 +15,7 @@ let route='',db,src,zoom=1,x=0,y=0,drag,moved=false
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),color=r=>colors[routes.find(t=>t[0]===r)[1]],tag=r=>'<span class="tag" style="--c:'+color(r)+'"><i></i>'+r+'</span>'
 $('legend').innerHTML=names.map((n,i)=>'<span style="--c:'+colors[i]+'"><i></i>'+n+'</span>').join('')
 function draw(){
-const base=db.filter(r=>(!$('scope').value||r[5]===$('scope').value)&&(!$('statusFilter').value||r[7]===$('statusFilter').value)&&r.slice(0,10).join(' ').toLowerCase().includes($('q').value.trim().toLowerCase()))
+const base=db.filter(r=>(!$('scope').value||($('scope').value==='consumer'&&r[17])||r[5]===$('scope').value)&&(!$('statusFilter').value||r[7]===$('statusFilter').value)&&r.slice(0,10).concat(r[17]?.company,r[17]?.model).join(' ').toLowerCase().includes($('q').value.trim().toLowerCase()))
 modes(base.filter(r=>!route||route===r[6]))
 const rows=base.filter(r=>!mode||check(r)[0]===mode)
 let lines='',html='',mobile=innerWidth<=630
@@ -36,14 +36,14 @@ function clearAll(){mode=route=$('scope').value=$('q').value=$('statusFilter').v
 function show(h){$('modal').innerHTML='<button aria-label="关闭" onclick="this.parentNode.close()">×</button>'+h;$('modal').showModal();$('modal').scrollTop=0}
 $('modal').onclick=e=>{if(e.target===$('modal')&&e.clientX<$('modal').getBoundingClientRect().left)$('modal').close()}
 $('help').onclick=()=>show('<h2>研究说明</h2><p>2026年12月26日复核。绿色表示有公司及公开经营迹象（产品销售、服务、采购或近期活动），不保证某型号仍在售，也不代表工商或财务尽调结论。灰色标注第三方报道停运、仅见原型或众筹未达标的记录，不代表项目永久失败。其他包含在研、开源、收购转让及资料不足的项目。点击产品查看依据。</p><p>数据截至 2026 年 12 月 25 日。按主要工艺归类，每条记录代表型号、产品系列或原型。图中数字为筛选后的记录数，不代表销量或市场份额。</p><p>核心 69 项，涵盖桌面专用制板设备与原型。近邻 47 项，包括通用桌面设备与专业功能印刷。边界 7 项，用于对照工业设备、附件或研究方法。</p><p>以英语、中文、日语公开资料为主，补充其他语种。历史资料、已下线项目及未公开团队可能遗漏。最早证据年不一定是上市年份，预售和目录信息不能证明实际交付。</p>')
-$('list').onclick=e=>detail(e.target.closest('button')?.dataset.id);function detail(id){let r=db.find(r=>r[0]===id);if(!r)return;show(tag(r[6])+'<h2>'+esc(r[1])+'</h2><p>'+esc(r[2])+' · '+esc(r[3])+'</p><p>'+r[5]+'　/　最早证据 '+(r[4]||'待核')+'</p>'+financing(r[2])+evidence(r)+[9,8,10,11].map((k,i)=>'<small>'+['制造能力与限制（标称）','原始商业状态（复核前）','价格记录（截至研究日）','证据等级'][i]+'</small><p>'+esc(r[k]||'待核')+'</p>').join('')+'<small>原始证据</small>'+r[12].split('；').map(k=>src[k]?'<a href="'+src[k][1]+'" target="_blank" rel="noopener noreferrer">'+k+'　'+esc(src[k][0])+'</a>':'').join(''))}
+$('list').onclick=e=>detail(e.target.closest('button')?.dataset.id);function detail(id){let r=db.find(r=>r[0]===id);if(!r)return;show(tag(r[6])+'<h2>'+esc(r[1])+'</h2><p>'+esc(r[2])+' · '+esc(r[3])+'</p><p>'+r[5]+'　/　最早证据 '+(r[4]||'待核')+'</p>'+financing(r[2])+evidence(r)+(r[17]?"<section class=\"audit\"><small>消费级研究 · "+esc(r[17].scope)+"</small><p>"+[r[17].company,r[17].model,r[17].team,r[17].note,r[17].stage].map(esc).join("<br>")+"</p></section>":"")+[9,8,10,11].map((k,i)=>'<small>'+['制造能力与限制（标称）','原始商业状态（复核前）','价格记录（截至研究日）','证据等级'][i]+'</small><p>'+esc(r[k]||'待核')+'</p>').join('')+'<small>原始证据</small>'+r[12].split('；').map(k=>src[k]?'<a href="'+src[k][1]+'" target="_blank" rel="noopener noreferrer">'+k+'　'+esc(src[k][0])+'</a>':'').join(''))}
 $('board').onclick=e=>{let b=e.target.closest('button');if(!b||moved)return;let n=routes[b.dataset.n]?.[0]||'';route=route===n?'':n;draw();if(innerWidth<=990)$('head').scrollIntoView({behavior:'smooth'})}
 function transform(){ $('board').style.transform='translate('+x+'px,'+y+'px) scale('+zoom+')';$('percent').textContent=Math.round(zoom*100)+'%'}
 $('plus').onclick=()=>{zoom=Math.min(2.5,zoom+.25);transform()};$('minus').onclick=()=>{zoom=Math.max(.75,zoom-.25);transform()};$('reset').onclick=()=>{x=y=0;zoom=1;transform()}
 $('area').onpointerdown=e=>{moved=false;drag=[e.clientX-x,e.clientY-y]}
 $('area').onpointermove=e=>{if(!drag)return;let a=e.clientX-drag[0],b=e.clientY-drag[1];if(Math.hypot(a-x,b-y)>5||moved){moved=true;x=a;y=b;transform()}}
 window.onpointerup=window.onpointercancel=()=>drag=null
-fetch('data.json').then(r=>r.json()).then(data=>{[db,src]=data;for(let [id,i] of [['scope',5],['statusFilter',7]])for(let v of new Set(db.map(r=>r[i])))$(id).add(new Option(v,v))
+fetch('data.json?v=20261228').then(r=>r.json()).then(data=>{[db,src]=data;for(let [id,i] of [['scope',5],['statusFilter',7]])for(let v of new Set(db.map(r=>r[i])))$(id).add(new Option(v,v))
 for(let id of ['q','scope','statusFilter'])$(id).oninput=()=>{if(id==='q')route='';draw()}
 for(let id of ['cards','graph'])$(id).onclick=()=>{leaveCompare();$('work').classList.toggle('full',id==='cards');$('cards').classList.toggle('on',id==='cards');$('graph').classList.toggle('on',id==='graph');draw()}
 let narrow=innerWidth<=630;window.onresize=()=>{if(!comparing&&narrow!==(innerWidth<=630)){narrow=!narrow;draw()}};$('compare').onclick=()=>compareView();draw();detail(new URLSearchParams(location.search).get('product'))})
@@ -358,6 +358,8 @@ function financing(company){
   const item = records[company]
   const heading = '<h3 style="font-size:15px;margin:0 0 8px;color:inherit">公司历史融资</h3>'
   const box = '<section style="margin:18px 0;padding:15px;border:1px solid #708ba450;border-radius:12px;background:#749cbc0a;line-height:1.65;overflow-wrap:anywhere;font-size:13px">'+heading
+  const supplement={"Cartesian Co.": "2015 年 Techstars 提供 US$118,000，报道对应股权 7% 至 10%。", "AgIC / Elephantech": "2017 年公司披露 5 亿日元融资，后续多轮为公司整体融资。", "BotFactory": "2016 年 New York Angels 领投。公司公告 US$100 万，TechCrunch 报道 US$130 万，按同轮处理。", "Voltera": "BDC 记录 2016 年种子基金投资。加拿大政府 2024 至 2027 年协议 C$170 万用于装配方案。", "PewCB": "未核实", "IterxAI 词元开物": "深圳科创学院孵化，奇绩创坛列为校友路演项目。股权轮次及金额未核实。", "Other Machine Co. / Bantam Tools": "2017 年创始人访谈报道累计投资 US$650 万。", "Zippy Robotics": "未核实", "Makera": "2025 年启明领投数千万元 Pre-A。2026 年华映资本和北京市人工智能产业投资基金联合领投数亿元 A 轮。", "Genmitsu / SainSmart": "未核实", "Beta Electronics": "未核实", "珠海CTC电子": "36氪记录 2014 年 12 月获西证股权投资数百万美元 A 轮。", "巢匠科技 · NestWorks": "2026 年披露数亿元天使及天使+轮，红杉中国、蓝驰、钟鼎、祥峰、元璟参与。", "俩棵树 · TwoTrees": "未核实公开股权融资。", "河南仑业 · LUNYEE": "未核实公开股权融资。", "快造 · Snapmaker": "36氪记录 2025 年数亿元 B 轮，2026 年 7 月 10 亿元 C 轮，凯辉、高瓴、美团等参与。", "创客工场 · xTool": "36氪项目库列示 2018 年 3 亿元 C 轮、2025 年 11 月 2 亿美元 Pre-IPO 轮，后者交易结构待核。", "梦之墨 · Dream Ink": "36氪记录 2021 年近亿元 B 轮、2024 年 12 月 C+ 轮，后者投资方为江北产业基金和中科先行创投，金额未披露。", "通量三維股份有限公司 FLUX": "未核实公开股权轮次。", "Lumi Industries": "未核实", "FABtotum": "媒体报道早期天使投资 US$15 万。收购金额未核实。", "ZMorph": "2020 年披露 500 万波兰兹罗提融资，Warsaw Equity Group 领投。", "株式会社オリジナルマインド ORIGINALMIND": "未核实", "Carbide 3D LLC": "未核实", "WEGSTR s.r.o.": "未核实", "InMachines Ingrassia GmbH": "未核实"}
+  if(!item && supplement[company])return box+esc(supplement[company])+"</section>"
   if(!item) return box + (/开源|项目|团队|University|FabLab|Michael|Georgia|NTU|Beri|Diyouware/.test(company) ? '个人、开源或科研项目，暂不适用公司融资口径。' : '暂无可核实的公开融资记录。未收录不代表未融资。') + '</section>'
   const [source,...events] = item
   const rows = events.map(([date,kind,amount,who,url=source])=>

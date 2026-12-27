@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>国内企业 · PCB Atlas</title><style>
 *{box-sizing:border-box}body{margin:0;background:#090e15;color:#eaf1fb;font:15px/1.65 Arial,"PingFang SC","Microsoft Yahei",sans-serif;--m:#59ebc6;--b:#263444}header,main{max-width:1460px;padding:0 4%;margin:auto}header,.flex,section a,summary{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:68px;border-bottom:1px solid var(--b)}strong{font-size:21px}a{color:var(--m);text-decoration:none}a:hover{text-decoration:underline}main{padding-block:34px}small,p,span{color:#a5b6c9}small{font-size:13px}h1{font-size:clamp(25px,3.2vw,38px);margin:3px 0}p{margin:6px 0 18px}.flex{flex-wrap:wrap}input,button,select{font:inherit;background:#101925;color:inherit;border:1px solid var(--b);padding:9px 14px;border-radius:9px}input{width:min(365px,100%)}button,select,summary{cursor:pointer}nav{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 25px}nav button{font-size:14px;padding:6px 11px}button:hover,button.active{background:#10312f;color:var(--m);border-color:#397e74}.grid{display:grid;grid-template-columns:minmax(330px,38%) 1fr;gap:22px;align-items:start}#list{display:grid;gap:7px;max-height:72vh;overflow:auto;padding-right:5px;scrollbar-color:#34465a transparent}#list button{text-align:left;padding:13px 15px}#list small{display:block;margin-top:4px}section,details{padding:22px;background:#101923;border-radius:14px;border:1px solid var(--b);overflow-wrap:anywhere}h2{margin:8px 0 0;font-size:24px}em{font:13px Arial;color:#ffc97d}h3{font-size:14px;margin:19px 0 7px;color:var(--m)}section a,details a{border-top:1px solid var(--b);padding:10px 0;color:#d9e5f6;font-size:14px}section a:after{content:"↗";color:var(--m)}.note{border-left:2px solid var(--m);padding-left:13px}details{margin-top:20px}details a{display:block}.muted{opacity:.69}#back{display:none}@media(max-width:760px){.grid{display:block}#list{max-height:none}section{display:none}.open section,.open #back{display:block}.open #list{display:none}main{padding-top:18px}section,details{padding:16px}#back{margin-bottom:12px}nav{gap:5px}nav button{padding:5px 9px}select{max-width:100%}}
-</style><header><strong>PCB Atlas</strong><a href="./">← 全球图谱与路线对比</a></header><main><small>中国大陆　 /　 2026.12.26　 /　 企业研究</small><h1>桌面 PCB 制板企业</h1><p>26 家企业线索，关联全球图谱 41 条产品及方案记录。8 家专用设备方向中，2 家面向个人创作者，6 家面向教学与研发。原厂待核、通用机及渠道分列。</p>
+</style><header><strong>PCB Atlas</strong><a href="./">← 全球图谱与路线对比</a></header><main><small>中国大陆　 /　 2026.12.28　 /　 企业研究</small><h1>桌面 PCB 制板企业</h1><p>32 家企业线索，关联全球图谱 47 条产品及方案。消费级研究覆盖大陆 13 家，其中专机 2 家、兼用 6 家、历史 2 家、待核 3 家。工艺未披露或用途待核的新增线索仅列企业。</p>
 <div class="flex"><input id="q" type="search" aria-label="搜索企业" placeholder="搜索公司、城市、产品或团队"><select id="rt" aria-label="工艺筛选"><option value="">全部工艺</option></select><small id="total"></small></div><nav id="tabs"></nav><div class="grid" id="grid"><div id="list"></div><section id="info"></section></div><details><summary>研发储备 · 5 条独立线索 <span>＋</span></summary><p>专利和科研报道仅支持追溯研发团队，不计入企业及产品数。英文主体沿用专利数据库译名。</p><div id="res"></div></details><details><summary>如何理解这份名单 <span>＋</span></summary><p>2010 年以来公开资料，按境内主体合并。检索厂商、展会、高校采购、设备页、跨境平台、创客社区、融资及专利。供应商、品牌方和实际制造商可能不同。预售不能证明发货，目录不能证明有库存，高校采购不能证明消费级适用性。多工艺企业按企业筛选，详情列出全部关联型号。</p><p>未覆盖封闭社群、付费工商全库及未披露项目。未逐一电话回访或核查工商存续。国内专页与全球图谱共用产品编号，工艺未披露的原型只列企业。历史产品淡显并不代表企业已注销。</p></details></main>
 <script>
 const $=id=>document.getElementById(id),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -145,6 +145,8 @@ function financing(company){
   const item = records[company]
   const heading = '<h3 style="font-size:15px;margin:0 0 8px;color:inherit">公司历史融资</h3>'
   const box = '<div style="margin:18px 0;padding:15px;border:1px solid #708ba450;border-radius:12px;background:#749cbc0a;line-height:1.65;overflow-wrap:anywhere;font-size:13px">'+heading
+  const supplement={"词元开物 · IterxAI": "深圳科创学院孵化，奇绩创坛列为校友路演项目。股权轮次及金额未核实。", "启林智创 · EMUSE LAB": "2026 年 11 月数千万元人民币天使轮，联想之星、光点资本参与。", "造物时代 · Makera": "2025 年启明领投数千万元 Pre-A。2026 年华映资本和北京市人工智能产业投资基金联合领投数亿元 A 轮。", "巢匠科技 · NestWorks": "2026 年披露数亿元天使及天使+轮，红杉中国、蓝驰、钟鼎、祥峰、元璟参与。", "俩棵树 · TwoTrees": "未核实公开股权融资。", "河南仑业 · LUNYEE": "未核实公开股权融资。", "快造 · Snapmaker": "36氪记录 2025 年数亿元 B 轮，2026 年 7 月 10 亿元 C 轮，凯辉、高瓴、美团等参与。", "创客工场 · xTool": "36氪项目库列示 2018 年 3 亿元 C 轮、2025 年 11 月 2 亿美元 Pre-IPO 轮，后者交易结构待核。", "梦之墨 · Dream Ink": "36氪记录 2021 年近亿元 B 轮、2024 年 12 月 C+ 轮，后者投资方为江北产业基金和中科先行创投，金额未披露。", "西通 · CTC": "36氪记录 2014 年 12 月获西证股权投资数百万美元 A 轮。", "点漾科技 · Dyearn": "投资界收录 2026 年 6 月奇绩创坛相关融资，金额未披露。具体轮次待核。", "越疆科技 · DOBOT": "2021 年 3.2 亿元 B 轮，2022 年 D 轮金额未披露。2024 年 12 月在港交所上市。", "上海司顺 · VEVOR": "投资界记录 2019 年九派资本天使轮、2021 年众为资本和蓝湖资本 Pre-A 轮，金额未披露。"}
+  if(!item && supplement[company])return box+esc(supplement[company])+"</section>"
   if(!item) return box + (/开源|项目|团队|University|FabLab|Michael|Georgia|NTU|Beri|Diyouware/.test(company) ? '个人、开源或科研项目，暂不适用公司融资口径。' : '暂无可核实的公开融资记录。未收录不代表未融资。') + '</div>'
   const [source,...events] = item
   const rows = events.map(([date,kind,amount,who,url=source])=>
@@ -152,14 +154,14 @@ function financing(company){
   ).join('')
   return box+'<div style="opacity:.8;font-size:12px">'+company+' · 收录 '+events.length+' 笔 · 截至 2026.12.27</div>'+rows+'<div style="font-size:12px;opacity:.8">按披露时间倒序，仅列可核实的部分记录，不含产品预售及众筹。</div></div>'
 }
-fetch('china.json').then(x=>x.json()).then(({r,p,o,so})=>{
+fetch('china.json?v=20261228').then(x=>x.json()).then(({r,p,o,so})=>{
 let cat='全部',id=0
-const cats=['全部',...new Set(r.map(x=>x[3]))],link=(k,t)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(so[k][1])+'">'+esc(t||so[k][0])+'</a>'
+const consumer=[1, 0, 11, 26, 13, 27, 14, 28, 3, 15, 29, 30, 31];const cats=['全部','消费级研究',...new Set(r.map(x=>x[3]))],link=(k,t)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(so[k][1])+'">'+esc(t||so[k][0])+'</a>'
 $('res').innerHTML=o.map(x=>link(x[3],x.slice(0,3).join(' · ')+' ↗')).join('')
 for(let t of new Set(r.flatMap(x=>x[4].split('、'))))$('rt').add(new Option(t,t))
 function draw(){
 const base=r.map((x,i)=>i).filter(i=>r[i].slice(0,9).join(' ').toLowerCase().includes($('q').value.trim().toLowerCase())&&(!$('rt').value||r[i][4].split('、').includes($('rt').value)))
-const matches=(i,c)=>c==='全部'||r[i][3]===c
+const matches=(i,c)=>c==='全部'||(c==='消费级研究'&&consumer.includes(i))||r[i][3]===c
 $('tabs').innerHTML=cats.map(c=>'<button class="'+(cat===c?'active':'')+'" data-c="'+c+'">'+c+' '+base.filter(i=>matches(i,c)).length+'</button>').join('')
 let idx=base.filter(i=>matches(i,cat));if(!idx.includes(id))id=idx[0]
 $('total').textContent='匹配 '+idx.length+' / '+r.length+' 家'
