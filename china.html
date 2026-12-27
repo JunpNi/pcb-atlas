@@ -9,7 +9,7 @@ const $=id=>document.getElementById(id),esc=v=>String(v).replaceAll('&','&amp;')
 function financing(company){
   const records = {
   "启林智创 · EMUSE LAB": [
-    "https://stock.stockstar.com/RB2026112300033709.shtml",
+    "https://www.legendholdings.com.cn/News/detail.aspx?contentid=2787&nodeid=1124&page=ContentPage",
     [
       "2026.11",
       "天使轮",
@@ -148,7 +148,7 @@ function financing(company){
   if(!item) return box + (/开源|项目|团队|University|FabLab|Michael|Georgia|NTU|Beri|Diyouware/.test(company) ? '个人、开源或科研项目，暂不适用公司融资口径。' : '暂无可核实的公开融资记录。未收录不代表未融资。') + '</div>'
   const [source,...events] = item
   const rows = events.map(([date,kind,amount,who,url=source])=>
-    '<div style="border-left:2px solid #54e5c28a;padding:0 0 0 12px;margin:12px 0"><div style="display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between"><span>'+date+'　'+kind+'</span><strong style="font-size:14px;color:#54e5c2">'+amount+'</strong></div><div style="margin-top:4px">'+who+' <a style="display:inline;padding:0;border:none;background:none;font-size:12px;color:#86beff" target="_blank" rel="noopener noreferrer" href="'+url+'">'+new URL(url).hostname.replace(/^www[.]/,'')+' ↗</a></div></div>'
+    '<div style="border-left:2px solid #54e5c28a;padding:0 0 0 12px;margin:12px 0"><div style="display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between"><span>'+date+'　'+kind+'</span><strong style="font-size:14px;color:#54e5c2">'+amount+'</strong></div><div style="margin-top:4px">'+who+' <a style="display:inline;padding:0;border:none;background:none;font-size:12px;color:#86beff" target="_blank" rel="noopener noreferrer" href="'+url+'">'+new URL(url).hostname.replace(/^www[.]/,'')+'</a></div></div>'
   ).join('')
   return box+'<div style="opacity:.8;font-size:12px">'+company+' · 收录 '+events.length+' 笔 · 截至 2026.12.27</div>'+rows+'<div style="font-size:12px;opacity:.8">按披露时间倒序，仅列可核实的部分记录，不含产品预售及众筹。</div></div>'
 }
