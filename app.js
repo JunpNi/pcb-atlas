@@ -36,7 +36,7 @@ function clearAll(){mode=route=$('scope').value=$('q').value=$('statusFilter').v
 function show(h){$('modal').innerHTML='<button aria-label="关闭" onclick="this.parentNode.close()">×</button>'+h;$('modal').showModal();$('modal').scrollTop=0}
 $('modal').onclick=e=>{if(e.target===$('modal')&&e.clientX<$('modal').getBoundingClientRect().left)$('modal').close()}
 $('help').onclick=()=>show('<h2>研究说明</h2><p>2026年12月26日复核。绿色表示有公司及公开经营迹象（产品销售、服务、采购或近期活动），不保证某型号仍在售，也不代表工商或财务尽调结论。灰色标注第三方报道停运、仅见原型或众筹未达标的记录，不代表项目永久失败。其他包含在研、开源、收购转让及资料不足的项目。点击产品查看依据。</p><p>数据截至 2026 年 12 月 25 日。按主要工艺归类，每条记录代表型号、产品系列或原型。图中数字为筛选后的记录数，不代表销量或市场份额。</p><p>核心 69 项，涵盖桌面专用制板设备与原型。近邻 47 项，包括通用桌面设备与专业功能印刷。边界 7 项，用于对照工业设备、附件或研究方法。</p><p>以英语、中文、日语公开资料为主，补充其他语种。历史资料、已下线项目及未公开团队可能遗漏。最早证据年不一定是上市年份，预售和目录信息不能证明实际交付。</p>')
-$('list').onclick=e=>detail(e.target.closest('button')?.dataset.id);function detail(id){let r=db.find(r=>r[0]===id);if(!r)return;show(tag(r[6])+'<h2>'+esc(r[1])+'</h2><p>'+esc(r[2])+' · '+esc(r[3])+'</p><p>'+r[5]+'　/　最早证据 '+(r[4]||'待核')+'</p>'+evidence(r)+[9,8,10,11].map((k,i)=>'<small>'+['制造能力与限制（标称）','原始商业状态（复核前）','价格记录（截至研究日）','证据等级'][i]+'</small><p>'+esc(r[k]||'待核')+'</p>').join('')+'<small>原始证据</small>'+r[12].split('；').map(k=>src[k]?'<a href="'+src[k][1]+'" target="_blank" rel="noopener noreferrer">'+k+'　'+esc(src[k][0])+'</a>':'').join(''))}
+$('list').onclick=e=>detail(e.target.closest('button')?.dataset.id);function detail(id){let r=db.find(r=>r[0]===id);if(!r)return;show(tag(r[6])+'<h2>'+esc(r[1])+'</h2><p>'+esc(r[2])+' · '+esc(r[3])+'</p><p>'+r[5]+'　/　最早证据 '+(r[4]||'待核')+'</p>'+financing(r[2])+evidence(r)+[9,8,10,11].map((k,i)=>'<small>'+['制造能力与限制（标称）','原始商业状态（复核前）','价格记录（截至研究日）','证据等级'][i]+'</small><p>'+esc(r[k]||'待核')+'</p>').join('')+'<small>原始证据</small>'+r[12].split('；').map(k=>src[k]?'<a href="'+src[k][1]+'" target="_blank" rel="noopener noreferrer">'+k+'　'+esc(src[k][0])+'</a>':'').join(''))}
 $('board').onclick=e=>{let b=e.target.closest('button');if(!b||moved)return;let n=routes[b.dataset.n]?.[0]||'';route=route===n?'':n;draw();if(innerWidth<=990)$('head').scrollIntoView({behavior:'smooth'})}
 function transform(){ $('board').style.transform='translate('+x+'px,'+y+'px) scale('+zoom+')';$('percent').textContent=Math.round(zoom*100)+'%'}
 $('plus').onclick=()=>{zoom=Math.min(2.5,zoom+.25);transform()};$('minus').onclick=()=>{zoom=Math.max(.75,zoom-.25);transform()};$('reset').onclick=()=>{x=y=0;zoom=1;transform()}
@@ -127,3 +127,241 @@ run()
 }
 $('matrix').onchange=e=>{let x=document.querySelector('.tablebox').scrollLeft;choice[+e.target.dataset.col]=+e.target.value;compareView();document.querySelector('.tablebox').scrollLeft=x}
 $('matrix').onclick=e=>{let d=e.target.dataset;if(d.del!=null){choice.splice(+d.del,1);compareView()}if(d.ref)detail(d.ref);if(d.go!=null){mode=$('q').value=$('scope').value=$('statusFilter').value='';route=routes[+d.go][0];$('cards').click()}}
+// Company-level disclosures, newest first. Source URL may be overridden per event.
+function financing(company){
+  const records = {
+  "梦之墨": [
+    "https://pitchhub.36kr.com/project/1678515077018627",
+    [
+      "2024.12",
+      "C+ 轮",
+      "金额未披露",
+      "江北产业基金、中科先行创投"
+    ],
+    [
+      "2023.09",
+      "C 轮",
+      "金额未披露",
+      "中关村科学城"
+    ],
+    [
+      "2022.01",
+      "B+ 轮",
+      "数千万元人民币",
+      "北京国管、海南省中芯科技、融溢资本、京国创创辉投资"
+    ],
+    [
+      "2021.09",
+      "B 轮",
+      "近亿元人民币",
+      "中芯聚源、融汇资本"
+    ],
+    [
+      "2020.03",
+      "A+ 轮",
+      "数千万元人民币",
+      "中冀投资、麦星投资、屹唐华睿"
+    ]
+  ],
+  "快造 · Snapmaker": [
+    "https://pitchhub.36kr.com/project/1678222077883395",
+    [
+      "2026.07",
+      "C 轮",
+      "10 亿元人民币",
+      "凯辉基金、好未来、美团战投、美团龙珠、高瓴创投、顺为资本"
+    ],
+    [
+      "2025.12",
+      "B 轮",
+      "数亿元人民币",
+      "高瓴创投、美团战投、顺为资本、美团龙珠、南山战新投等"
+    ],
+    [
+      "2024.12",
+      "Pre-B 轮",
+      "金额未披露",
+      "东证资本、Makeblock"
+    ],
+    [
+      "2021.03",
+      "A 轮",
+      "数千万元人民币",
+      "经纬创投、同创伟业"
+    ],
+    [
+      "2019.02",
+      "Pre-A 轮",
+      "2,000 万元人民币",
+      "同创伟业"
+    ]
+  ],
+  "幂方科技": [
+    "https://pitchhub.36kr.com/project/1678414819456001",
+    [
+      "2021.08",
+      "A+ 轮",
+      "金额未披露",
+      "奇绩创坛"
+    ],
+    [
+      "2018.08",
+      "A 轮",
+      "数千万元人民币",
+      "上海硕赛、上海容恒"
+    ],
+    [
+      "2017.10",
+      "Pre-A 轮",
+      "1,500 万元人民币",
+      "壹诺创投、PreAngel、喔赢资本、观池文化"
+    ],
+    [
+      "2015.11",
+      "天使轮",
+      "445 万元人民币",
+      "PreAngel、十维资本"
+    ]
+  ],
+  "德中技术": [
+    "https://pitchhub.36kr.com/project/1818795108012161",
+    [
+      "2019.07",
+      "定向增发",
+      "1,586 万元人民币",
+      "苏州生茂、在册股东"
+    ],
+    [
+      "2018.04",
+      "定向增发",
+      "1,366.4 万元人民币",
+      "招商证券、中信证券、在册员工、首创证券"
+    ]
+  ],
+  "Makera": [
+    "https://www.brandark.com/kx/4tpAHgZG",
+    [
+      "2026",
+      "A 轮",
+      "数亿元人民币",
+      "华映资本、北京市人工智能产业投资基金联合领投，元禾璞华、中科创星、清科创投、启明创投跟投"
+    ],
+    [
+      "2025.10",
+      "Pre-A 轮",
+      "数千万元人民币",
+      "启明创投独家领投",
+      "https://www.qimingvc.com/cn/node/7420"
+    ]
+  ],
+  "Voltera": [
+    "https://www.bdc.ca/en/bdc-capital/venture-capital/portfolio/voltera",
+    [
+      "2016",
+      "基金投资",
+      "金额未披露",
+      "BDC Capital · Seed Venture Fund，投资方未列明具体轮次"
+    ]
+  ],
+  "BotFactory": [
+    "https://iconnect007.com/index.php/article/100384/botfactory-raises-1m-to-expand-mission-to-bring-pcb-fabrication-and-assembly-to-your-desktop/100387?skin=pcb",
+    [
+      "2016",
+      "种子轮",
+      "100 万美元",
+      "New York Angels 领投"
+    ]
+  ],
+  "Voxel8": [
+    "https://www.braemarenergy.com/news/pr/2015/07/voxel8-series-a.html",
+    [
+      "2015.07",
+      "A 轮",
+      "1,200 万美元",
+      "Braemar Energy Ventures 与 ARCH Venture Partners 领投，Autodesk、In-Q-Tel 参投"
+    ]
+  ],
+  "Electroninks": [
+    "https://electroninks.com/electroninks-closes-series-a-investment-to-commercialize-particle-free-silver-and-copper-conductive-inks-for-the-consumer-electronics-and-e-textiles-industries/",
+    [
+      "2017",
+      "A 轮",
+      "390 万美元",
+      "Bandgap Ventures、Applied Ventures 领投"
+    ]
+  ],
+  "AgIC / Elephantech": [
+    "https://elephantech.com/en/news/press_release_20261224/",
+    [
+      "2026.12",
+      "F 轮",
+      "110 亿日元",
+      "含 3 月首关的 40 亿日元。GLOBIS Capital Partners 领投第二次交割。"
+    ],
+    [
+      "2024.03",
+      "E 轮",
+      "约 30 亿日元",
+      "通过 J-Ships 完成，野村证券提供支持。",
+      "https://elephantech.com/en/news/press_release_20240329/"
+    ],
+    [
+      "2023.11",
+      "D 轮",
+      "39 亿日元",
+      "ME Innovation Fund、味之素、Future Creation Capital 等",
+      "https://elephantech.com/en/news/press_release_20231101/"
+    ],
+    [
+      "2016.02",
+      "定向增资",
+      "1.75 亿日元",
+      "AgIC 时期，Beyond Next Ventures 旗下基金领投，Cemedine 参与。",
+      "https://prtimes.jp/main/html/rd/p/000000005.000009615.html"
+    ]
+  ],
+  "LPKF": [
+    "https://www.lpkf.com/en/investor-relations/share/",
+    [
+      "1998.11",
+      "首次公开发行",
+      "约 1,639 万欧元",
+      "含超额配售。承销团包括 Commerzbank、DG Bank 等。"
+    ]
+  ],
+  "Nano Dimension": [
+    "https://investors.nano-di.com/press-releases/news-details/2021/Nano-Dimension-Closes-500-Million-Registered-Direct-Offering/default.aspx",
+    [
+      "2021",
+      "注册直接发行",
+      "约 5 亿美元",
+      "美国存托股发行，未逐一列出认购方。"
+    ],
+    [
+      "2020",
+      "公开发行",
+      "350 万美元",
+      "公开市场融资，未逐一列出认购方。",
+      "https://investors.nano-di.com/press-releases/news-details/2020/Nano-Dimension-Announces-Closing-of-35-Million-Public-Offering/default.aspx"
+    ]
+  ],
+  "Other Machine Co. / Bantam Tools": [
+    "https://www.gaebler.com/VC-Funding-EED21DC7-29BD-449A-B830-D9FC84FC64E7-Other-Machine-06-30-2015",
+    [
+      "2015.06",
+      "轮次未列明",
+      "280 万美元",
+      "原公司 Other Machine Co. 融资，O’Reilly AlphaTech Ventures 参与。"
+    ]
+  ]
+}
+  const item = records[company]
+  const heading = '<h3 style="font-size:15px;margin:0 0 8px;color:inherit">公司历史融资</h3>'
+  const box = '<section style="margin:18px 0;padding:15px;border:1px solid #708ba450;border-radius:12px;background:#749cbc0a;line-height:1.65;overflow-wrap:anywhere;font-size:13px">'+heading
+  if(!item) return box + (/开源|项目|团队|University|FabLab|Michael|Georgia|NTU|Beri|Diyouware/.test(company) ? '个人、开源或科研项目，暂不适用公司融资口径。' : '暂无可核实的公开融资记录。未收录不代表未融资。') + '</section>'
+  const [source,...events] = item
+  const rows = events.map(([date,kind,amount,who,url=source])=>
+    '<div style="border-left:2px solid #54e5c28a;padding:0 0 0 12px;margin:12px 0"><div style="display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between"><span>'+date+'　'+kind+'</span><strong style="color:#54e5c2">'+amount+'</strong></div><div style="margin-top:4px">'+who+' <a style="display:inline;padding:0;border:none;background:none;font-size:12px;color:#86beff" target="_blank" rel="noopener noreferrer" href="'+url+'">'+new URL(url).hostname.replace(/^www[.]/,'')+' ↗</a></div></div>'
+  ).join('')
+  return box+'<div style="opacity:.8;font-size:12px">'+company+' · 收录 '+events.length+' 笔 · 截至 2026.12.27</div>'+rows+'<div style="font-size:12px;opacity:.8">按披露时间倒序，仅列可核实的部分记录，不含产品预售及众筹。</div></section>'
+}
